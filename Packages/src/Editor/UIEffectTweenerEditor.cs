@@ -16,6 +16,8 @@ namespace Coffee.UIEffects.Editors
         private SerializedProperty _reverseCurve;
         private SerializedProperty _delay;
         private SerializedProperty _duration;
+        private SerializedProperty _startValue;
+        private SerializedProperty _goalValue;
         private SerializedProperty _interval;
         private SerializedProperty _playOnEnable;
         private SerializedProperty _resetTimeOnEnable;
@@ -37,6 +39,8 @@ namespace Coffee.UIEffects.Editors
             _resetTimeOnEnable = serializedObject.FindProperty("m_ResetTimeOnEnable");
             _delay = serializedObject.FindProperty("m_Delay");
             _duration = serializedObject.FindProperty("m_Duration");
+            _startValue = serializedObject.FindProperty("m_StartValue");
+            _goalValue = serializedObject.FindProperty("m_GoalValue");
             _interval = serializedObject.FindProperty("m_Interval");
             _wrapMode = serializedObject.FindProperty("m_WrapMode");
             _updateMode = serializedObject.FindProperty("m_UpdateMode");
@@ -77,6 +81,8 @@ namespace Coffee.UIEffects.Editors
 
             EditorGUILayout.PropertyField(_delay);
             EditorGUILayout.PropertyField(_duration);
+            EditorGUILayout.PropertyField(_startValue);
+            EditorGUILayout.PropertyField(_goalValue);
             EditorGUILayout.PropertyField(_interval);
             EditorGUILayout.PropertyField(_playOnEnable);
             EditorGUILayout.PropertyField(_resetTimeOnEnable);

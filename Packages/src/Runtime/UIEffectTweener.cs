@@ -89,6 +89,16 @@ namespace Coffee.UIEffects
         [Range(0.05f, 10)]
         private float m_Duration = 1;
 
+        [Tooltip("Remap the curve output (0-1) to this value at the beginning of the tween.")]
+        [SerializeField]
+        [Range(0, 1)]
+        private float m_StartValue;
+
+        [Tooltip("Remap the curve output (0-1) to this value at the end of the tween.")]
+        [SerializeField]
+        [Range(0, 1)]
+        private float m_GoalValue = 1;
+
         [Tooltip("The interval in seconds between each loop.")]
         [SerializeField]
         [Range(0f, 10)]
@@ -193,7 +203,8 @@ namespace Coffee.UIEffects
                     }
                 }
 
-                var evaluatedRate = currentCurve.Evaluate(_rate);
+                var evaluated01 = currentCurve.Evaluate(_rate);
+                var evaluatedRate = Mathf.Lerp(m_StartValue, m_GoalValue, evaluated01);
                 target.SetRate(evaluatedRate, cullingMask);
 
                 if (0 != (cullingMask & CullingMask.Event))
